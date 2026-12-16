@@ -1,50 +1,93 @@
 ## 8. Core Database Tables (Phase 1)
 
-The initial database design consists of 25 core tables organized into six major modules.
+The Bangladesh Digital Healthcare Access & Medicine Availability System consists of **32 core database tables** organized into six major modules. These tables are designed to manage patient information, healthcare facilities, medical records, medicine inventory, insurance, and billing.
 
-### Module 1: Core Users & Location
-1. `districts` – Administrative districts and divisions.
-2. `upazilas` – Upazilas mapped under each district.
-3. `users` – User credentials and roles.
-4. `audit_logs` – Security and activity logs.
+### Module 1: Core Users & Location Management
+
+| No. | Table Name | Attributes |
+|---|---|---|
+| 1 | `districts` | `district_id` (PK), `division_name`, `district_name` |
+| 2 | `upazilas` | `upazila_id` (PK), `district_id` (FK), `upazila_name` |
+| 3 | `unions_wards` | `union_id` (PK), `name`, `type` |
+| 4 | `users` | `user_id` (PK), `email`, `role` |
+| 5 | `audit_logs` | `log_id` (PK), `action`, `timestamp` |
+| 6 | `notifications` | `notif_id` (PK), `channel`, `message` |
 
 ### Module 2: Patient Registration & Medical History
-5. `patients` – Patient information and emergency contacts.
-6. `patient_allergies` – Patient drug and food allergies.
-7. `chronic_conditions` – Long-term health conditions.
-8. `encounters` – Patient clinical visit records.
-9. `vital_signs` – Patient vital signs and measurements.
 
-### Module 3: Hospitals, Clinics & Doctors
-10. `facilities` – Hospitals, clinics, pharmacies and diagnostic centers.
-11. `hospital_beds` – Hospital bed information and availability.
-12. `doctors` – Doctor information and specializations.
-13. `doctor_schedules` – Doctor schedules and time slots.
-14. `appointments` – Patient appointment bookings.
+| No. | Table Name | Attributes |
+|---|---|---|
+| 7 | `patients` | `patient_id` (PK), `name`, `nid`, `blood_group` |
+| 8 | `patient_allergies` | `allergy_id` (PK), `allergen`, `severity` |
+| 9 | `chronic_conditions` | `condition_id` (PK), `condition_name` |
+| 10 | `encounters` | `encounter_id` (PK), `visit_date`, `diagnosis` |
+| 11 | `vital_signs` | `vital_id` (PK), `bp`, `temp`, `pulse` |
+
+### Module 3: Hospitals, Clinics & Doctors Management
+
+| No. | Table Name | Attributes |
+|---|---|---|
+| 12 | `facilities` | `facility_id` (PK), `name`, `facility_type` |
+| 13 | `hospital_beds` | `bed_id` (PK), `ward`, `status` |
+| 14 | `doctors` | `doctor_id` (PK), `name`, `bmdc_no`, `specialty` |
+| 15 | `doctor_schedules` | `schedule_id` (PK), `day`, `start_time` |
+| 16 | `appointments` | `appointment_id` (PK), `date`, `status` |
+| 17 | `telemedicine_sessions` | `session_id` (PK), `meeting_link` |
 
 ### Module 4: Prescriptions & Diagnostic Reports
-15. `prescriptions` – Digital prescription records.
-16. `prescription_items` – Medicines included in prescriptions.
-17. `diagnostic_orders` – Laboratory and imaging test orders.
-18. `diagnostic_reports` – Diagnostic test results.
+
+| No. | Table Name | Attributes |
+|---|---|---|
+| 18 | `prescriptions` | `prescription_id` (PK), `issued_date` |
+| 19 | `prescription_items` | `item_id` (PK), `dosage`, `duration` |
+| 20 | `lab_tests` | `test_id` (PK), `test_name`, `price` |
+| 21 | `diagnostic_orders` | `order_id` (PK), `status` |
+| 22 | `diagnostic_reports` | `report_id` (PK), `result`, `report_date` |
 
 ### Module 5: Medicine Inventory & Supply Chain
-19. `medicines` – Medicine master catalog.
-20. `pharmacy_inventory` – Medicine stock, batches and expiry dates.
-21. `dispensing_records` – Medicine distribution records.
+
+| No. | Table Name | Attributes |
+|---|---|---|
+| 23 | `suppliers` | `supplier_id` (PK), `company_name` |
+| 24 | `medicines` | `medicine_id` (PK), `generic_name`, `brand_name` |
+| 25 | `pharmacy_inventory` | `inventory_id` (PK), `batch_no`, `qty`, `expiry` |
+| 26 | `stock_transfers` | `transfer_id` (PK), `qty`, `status` |
+| 27 | `dispensing_records` | `dispense_id` (PK), `qty_dispensed` |
 
 ### Module 6: Insurance, Billing & Analytics
-22. `insurance_policies` – Insurance plans and government schemes.
-23. `patient_enrollments` – Patient insurance enrollment records.
-24. `invoices` – Medical billing information.
-25. `medicine_availability_snapshots` – Area-wise medicine availability summaries.
+
+| No. | Table Name | Attributes |
+|---|---|---|
+| 28 | `insurance_policies` | `policy_id` (PK), `provider`, `coverage` |
+| 29 | `patient_enrollments` | `enrollment_id` (PK), `policy_no` |
+| 30 | `invoices` | `invoice_id` (PK), `total_amount`, `status` |
+| 31 | `payments` | `payment_id` (PK), `amount`, `gateway_ref` |
+| 32 | `medicine_availability_snapshots` | `snapshot_id` (PK), `available_qty` |
+
+---
 
 ### Database Design Progress
 
-- Planned Core Tables: 25
-- Created Tables: 0
-- Completed Relationships: Pending
-- ER Diagram: Pending
-- SQL Implementation: Pending
+- **Planned Core Tables:** 32
+- **Created Tables:** 2
+- **Completed Relationships:** In Progress
+- **ER Diagram:** In Progress
+- **SQL Implementation:** In Progress
 
-**Current Status:** Database Planning & Design
+**Current Status:** Database Design and Initial SQL Implementation.
+
+**Note:** PK = Primary Key and FK = Foreign Key. Foreign key relationships will be implemented during database schema development.
+
+---
+
+### Technologies Used
+
+- **Frontend:** HTML, CSS, Bootstrap
+- **Backend:** PHP
+- **Database:** MySQL / MariaDB
+- **Development Environment:** XAMPP
+- **Version Control:** Git & GitHub
+
+### Project Development Approach
+
+This project follows an incremental development approach. Database tables, relationships, SQL queries, backend functionality, and frontend interfaces will be developed and uploaded to GitHub progressively to maintain a clear development history.
